@@ -3,7 +3,7 @@
 ## Notes: Warlock summons as a ride: see which Warlocks offer a summon, where to and for how much, and ask one with a click. Warlocks can offer rides too. Speaks the network of Wuber 4.2.0, in the game's own look, with every driver treated alike and nothing that pops up.
 ## Notes-deDE: Hexer-Beschwörungen als Fahrt: sieh, welche Hexer eine Beschwörung anbieten, wohin und für wie viel, und frag mit einem Klick an. Hexer können selbst Fahrten anbieten. Spricht das Netz von Wuber 4.2.0, im Look des Spiels, alle Fahrer gleich behandelt, nichts drängt sich auf.
 ## Author: DonCoohd
-## Version: 1.0.0
+## Version: 1.0.1
 ## Category: Group
 ## Category-deDE: Gruppe
 ## IconTexture: Interface\Icons\Spell_Shadow_Twilight

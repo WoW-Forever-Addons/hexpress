@@ -85,7 +85,7 @@ local function StatusText()
   if ns.Driving() then return ns.DrivingText() end
   if not ns.Connected() then return L["Not on the ride network yet."] end
   if PickedDriver() then return L["Pick a driver, then Request ride."] end
-  return L["Pick a driver, then Request ride."] .. "  " .. L["Right click a place to make it a favourite."]
+  return L["Right click a place: favourite."]
 end
 
 -- the text of the search box in a driver's place, name or note
@@ -95,6 +95,17 @@ local function Matches(d)
     v = ns.Str(v)
     if v and v:lower():find(search, 1, true) then return true end
   end
+  -- the zone the place lies in and the short names players use ("plaguelands" and "lhc" find Light's Hope Chapel)
+  local p = ns.PlaceInfo(d.dest)
+  if p then
+    for _, v in ipairs({ p.zone, p.short }) do
+      v = ns.Str(v)
+      if v and v:lower():find(search, 1, true) then return true end
+    end
+    for _, v in ipairs(type(p.names) == "table" and p.names or {}) do
+      if type(v) == "string" and v:lower() == search then return true end
+    end
+  end
   return false
 end
 
@@ -103,6 +114,15 @@ local function HeadTip(row)
   return it and it.text or "", nil, L["Left click: fold. Right click: favourite place."]
 end
 local function NoClick() end -- (a head with onClick is not folded by the list itself: the click comes to the list's onClick with its button)
+
+-- right of a place's head: the zone it lies in, and whether it is a favourite
+local function HeadRight(place)
+  local p = ns.PlaceInfo(place)
+  local zone = p and ns.Str(p.zone)
+  if zone == place then zone = nil end
+  if ns.IsFavPlace(place) then return zone and (L["Favourite"] .. "  ·  " .. zone) or L["Favourite"] end
+  return zone
+end
 
 local function DriverRow(d)
   local parts = {}
@@ -162,13 +182,14 @@ local function Draw()
       items[#items + 1] = { title = L["No driver is open right now."], static = true,
         sub = ns.Connected() and L["The list fills by itself as drivers are heard."] or L["Not on the ride network yet."] }
     elseif shown == 0 then
-      items[#items + 1] = { title = L["Nothing matches the search."], static = true }
+      items[#items + 1] = { title = L["No open driver for \"%s\" right now."]:format(search), static = true,
+        sub = L["%d drivers are open elsewhere. Clear the search to see them."]:format(#all) }
     end
     for _, place in ipairs(places) do
       local key = "place:" .. place
       local folded = search == "" and closed[key] == true
       items[#items + 1] = { kind = "group", place = place, text = place, count = #byPlace[place], collapsed = folded,
-        right = ns.IsFavPlace(place) and L["Favourite"] or nil, plainCase = true, onClick = NoClick, tooltipFn = HeadTip }
+        right = HeadRight(place), plainCase = true, onClick = NoClick, tooltipFn = HeadTip }
       if not folded then
         for _, d in ipairs(byPlace[place]) do items[#items + 1] = DriverRow(d) end
       end

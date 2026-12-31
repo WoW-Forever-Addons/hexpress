@@ -1,5 +1,14 @@
 # Hexpress
 
+## 1.0.1
+
+- The text beside the trade window also comes up when the ride was not asked through Hexpress, as long as the
+  trade partner is a driver heard on the network.
+- The search also finds a place by its zone and by its short name: "plaguelands" and "lhc" find Light's Hope Chapel.
+  The zone stands beside the place.
+- A search without a hit says so plainly: no open driver for that place right now, and how many are open elsewhere.
+- The hint in the status line is short enough to be read.
+
 ## 1.0.0
 
 First public release. Everything of 0.3.0 and before, nothing else changed.

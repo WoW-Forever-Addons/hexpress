@@ -109,6 +109,18 @@ function ns.TradeHintText(partner)
     return L["Fare: %s"]:format(ns.Money(fare)),
       L["Put %s into your side for %s and confirm the trade. Hexpress does not touch your gold."]:format(ns.Money(fare), tostring(r.driver or partner))
   end
+  -- no ride of Hexpress's own (asked by whisper, or before a reload): a driver heard on the network still has a fare
+  if not ns.Driving() then
+    for _, d in ipairs(ns.Drivers()) do
+      if Short(d.name) == Short(partner) or Short(d.key) == Short(partner) then
+        local fare = tonumber(d.price) or 0
+        if fare > 0 then
+          return L["Fare: %s"]:format(ns.Money(fare)),
+            L["Put %s into your side for %s and confirm the trade. Hexpress does not touch your gold."]:format(ns.Money(fare), tostring(d.name or partner))
+        end
+      end
+    end
+  end
   local q = ns.Driving() and ns.RequestOf and ns.RequestOf(partner)
   if q then
     return L["Fare: %s"]:format(ns.Money(q.price)),
@@ -122,7 +134,9 @@ local function Hint()
   if hint then return hint end
   local anchor = rawget(_G, "TradeFrame")
   local f = CreateFrame("Frame", "HexpressTradeHint", anchor or UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  f:SetSize(210, 96)
+  f:SetSize(220, 110)
+  f:SetFrameStrata("HIGH")
+  if f.SetClampedToScreen then f:SetClampedToScreen(true) end
   if anchor then f:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 2, -14) else f:SetPoint("CENTER", UIParent, "CENTER", 260, 60) end
   if f.SetBackdrop then
     f:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",

@@ -77,6 +77,13 @@ end
 
 function ns.Recent() return type(ns.db) == "table" and ns.db.recent or {} end
 
+-- what the engine knows of a place by its name: { name, zone, names (short forms), short }, or nil
+function ns.PlaceInfo(place)
+  if not ns.Str(place) then return nil end
+  local p = ns.Call(W.PlaceNamed, place)
+  return type(p) == "table" and p or nil
+end
+
 -- favourite places
 function ns.IsFavPlace(place) return type(ns.db) == "table" and ns.db.favPlaces[place] == true end
 function ns.ToggleFavPlace(place)

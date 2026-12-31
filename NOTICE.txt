@@ -1,0 +1,34 @@
+Hexpress
+========
+
+Hexpress is free software under the GNU General Public License, version 3 only (GPL-3.0-only). The full text is in
+LICENSE.txt. It comes without any warranty.
+
+Built on Wuber
+--------------
+
+The folder Engine/ is the network code of the addon Wuber 4.2.0 by Anita Lift (folders Core and Net of
+https://github.com/WuberAddon/wuber, commit f4aa6ca), licensed GPL-3.0-only. Hexpress speaks Wuber's protocol on
+Wuber's channels, so players of both addons find each other.
+
+Eight files of it were changed for Hexpress on 31 December 2026; each says so in its second line:
+
+  Engine/Core/Base.lua      own saved variables (HexpressNetDB), no global named Wuber; sounds, effects, adverts, thank-you whispers, map pins
+                            and automatic accepting off by default; windows only when the player opens them
+  Engine/Core/Runtime.lua   own saved variables; the engine rests when the addon Wuber itself is loaded
+  Engine/Core/Words.lua     "cheap", "cheapest" and "discount" are no blocked words
+  Engine/Net/Beacons.lua    drivers under 1g are not hidden; a lowered price counts at once
+  Engine/Net/Provider.lua   no global WuberAPI (that name belongs to Wuber)
+  Engine/Net/Update.lua     no update notices
+  Engine/Net/Slots.lua      no chat line about free chat channel slots
+  Engine/Net/Outreach.lua   no [Book] link added to chat lines
+
+How the changes are made is in the workshop's tools/hexpress/patch_engine.py. Nothing else of Wuber is in Hexpress:
+not its window, theme, effects, sounds, fonts, logo, wordmark or art. Hexpress is not made or endorsed by Wuber's
+author.
+
+DonCore
+-------
+
+Libs/DonCore (window, options, minimap button) is the shared kit of the Don addons by DonCoohd, MIT License.
+Libs/LibStub is public domain.

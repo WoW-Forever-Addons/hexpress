@@ -1,0 +1,89 @@
+## Interface: 16001
+## Title: |cffffd100Hex|rpress
+## Notes: Warlock summons as a ride: see which Warlocks offer a summon, where to and for how much, and ask one with a click. Warlocks can offer rides too. Speaks the network of Wuber 4.2.0, in the game's own look, with every driver treated alike and nothing that pops up.
+## Notes-deDE: Hexer-Beschwörungen als Fahrt: sieh, welche Hexer eine Beschwörung anbieten, wohin und für wie viel, und frag mit einem Klick an. Hexer können selbst Fahrten anbieten. Spricht das Netz von Wuber 4.2.0, im Look des Spiels, alle Fahrer gleich behandelt, nichts drängt sich auf.
+## Author: DonCoohd
+## Version: 1.0.0
+## Category: Group
+## Category-deDE: Gruppe
+## IconTexture: Interface\Icons\Spell_Shadow_Twilight
+## SavedVariables: HexpressDB, HexpressNetDB
+## AddonCompartmentFunc: Hexpress_OnAddonCompartmentClick
+## X-Curse-Project-ID: 1925132
+## X-License: GPL-3.0-only (LICENSE.txt, NOTICE.txt). Engine\Core and Engine\Net are the network code of Wuber 4.2.0, Copyright (c) 2026 Anita Lift, GPL-3.0-only, modified. Libs/DonCore: MIT, Copyright (c) 2026 DonCoohd. Libs/LibStub: public domain.
+
+Libs\LibStub\LibStub.lua
+Libs\DonCore\DonCore.lua
+Libs\DonCore\Style.lua
+Libs\DonCore\Settings.lua
+Libs\DonCore\MinimapButton.lua
+Libs\DonCore\Kit.lua
+Libs\DonCore\Options.lua
+Libs\DonCore\Blizz.lua
+Engine\Core\Registry.lua
+Engine\Core\Locale.lua
+Engine\Core\Base.lua
+Engine\Core\PioneerList.lua
+Engine\Core\Stats.lua
+Engine\Core\Runtime.lua
+Engine\Core\Log.lua
+Engine\Core\Proof.lua
+Engine\Core\Perf.lua
+Engine\Core\Words.lua
+Engine\Core\Places.lua
+Engine\Core\Flights.lua
+Engine\Core\FlightPaths.lua
+Engine\Core\FlightTimes.lua
+Engine\Core\FlightKnown.lua
+Engine\Core\Wrapped.lua
+Engine\Net\Base.lua
+Engine\Net\Channels.lua
+Engine\Net\FindLog.lua
+Engine\Net\Update.lua
+Engine\Net\Counts.lua
+Engine\Net\Community.lua
+Engine\Net\Transport.lua
+Engine\Net\Beacons.lua
+Engine\Net\DriverList.lua
+Engine\Net\Requests.lua
+Engine\Net\Rides.lua
+Engine\Net\Favourites.lua
+Engine\Net\Notes.lua
+Engine\Net\Discovery.lua
+Engine\Net\Vig.lua
+Engine\Net\HelperChannels.lua
+Engine\Net\Outreach.lua
+Engine\Net\Heard.lua
+Engine\Net\Flights.lua
+Engine\Net\Inbox.lua
+Engine\Net\Rings.lua
+Engine\Net\RingBudget.lua
+Engine\Net\RingGuard.lua
+Engine\Net\RingRider.lua
+Engine\Net\RingTurn.lua
+Engine\Net\RingList.lua
+Engine\Net\RingTrust.lua
+Engine\Net\GroupRoute.lua
+Engine\Net\Portal.lua
+Engine\Net\Bounty.lua
+Engine\Net\Provider.lua
+Engine\Net\GroupFinder.lua
+Engine\Net\Clickers.lua
+Engine\Net\BusyZones.lua
+Engine\Net\ForYou.lua
+Engine\Net\Heading.lua
+Engine\Net\ChannelSlots.lua
+Engine\Net\ChannelScale.lua
+Engine\Net\ChannelSpread.lua
+Engine\Net\Slots.lua
+Engine\Net\Explore.lua
+Engine\Net\Call.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Core.lua
+Ride.lua
+Drive.lua
+Auto.lua
+Window.lua
+MinimapButton.lua
+Options.lua

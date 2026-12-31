@@ -1,0 +1,47 @@
+# Hexpress
+
+## 1.0.0
+
+First public release. Everything of 0.3.0 and before, nothing else changed.
+
+## 0.3.0
+
+- Search box: type a place or a driver.
+- Favourite places: right click a place, it stays on top of the list. Left click folds a place.
+- Last rides: the rides you took, at the end of the list; a driver who is open right now can be picked again there.
+- Accepting the invite of the driver you asked and leaving the group after the ride are now on by default
+  (options, "As a rider").
+- The summon of your driver is accepted for you (options).
+- Warlocks: a rider who landed beside you is told so and the trade opens by itself. Only the driver opens the trade.
+- Beside the trade window a text says what belongs into the trade. Gold and confirm stay with the player.
+- The ride row says what is going on, e.g. that you are being summoned.
+- A Warlock who offers rides sees the riders who asked on top.
+
+## 0.2.1
+
+- A ride that ended leaves the window after a minute.
+- The window says when the ride network is not joined yet, so an empty list explains itself.
+- The window draws at most ten times a second however busy the network is.
+- /hx diag also reports the state of the network.
+
+## 0.2.0
+
+- Drivers are listed under a head per place, so you see at a glance where a summon goes.
+- Warlocks: casting Ritual of Summoning at a rider tells them "summoning" by itself, and a completed trade with
+  at least the fare marks the ride as paid and takes it off the list. The buttons stay for everything else.
+- Warlocks: `/hx note <text>` puts a short note beside your name in the list.
+
+## 0.1.1
+
+- A fare is 1g or more: the network sends no free fare, so Hexpress no longer offers one.
+- The Cancel button goes once you have arrived (the ride ends with the payment).
+- No chat tip about chat channel slots at login, no [Book] link added to chat lines of others.
+- Hexpress no longer sets the global name of the addon Wuber.
+
+## 0.1.0
+
+- First version. Warlock summon rides on Wuber's network: riders see every open driver and ask for a ride, Warlocks
+  offer rides at the place they stand. Players of Wuber and Hexpress find each other.
+- One quiet window in the game's look (/hx). No popups, no sounds, no adverts, no update notices.
+- Every driver is listed alike: by fare, then by name.
+- Built on the network code of Wuber 4.2.0 by Anita Lift (GPL-3.0-only), see NOTICE.txt.

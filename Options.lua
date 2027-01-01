@@ -27,6 +27,8 @@ local PAGES = {
     { key = "minimapButton", name = "Minimap button", tip = "A button at the minimap that opens the window.",
       onChange = function() if ns.RefreshMinimapButton then ns.RefreshMinimapButton() end end },
     ns.LookOption({ addon = "Hexpress", onChange = function() if ns.WindowReset then ns.WindowReset() end end }),
+    -- (01.01.2027) the note at the start of the game when a newer version is out (DonCore Settings 9, module Version)
+    ns.VersionOption({ addon = "Hexpress" }),
     { key = "mapPins", name = "Drivers on the world map",
       tip = "On: a small mark on the world map at every place where a driver stands, with the fares in its tooltip. Off: no marks." },
     { header = "As a rider" },

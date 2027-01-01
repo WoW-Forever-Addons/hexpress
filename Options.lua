@@ -19,12 +19,16 @@ local function Engine(key)
   end
 end
 
+local LANGS = { L["As my game"], "English", "Deutsch" }
+
 local PAGES = {
   { title = "General", tip = "Rides, your fare as a Warlock, the look of the window.", items = {
     { header = "Hexpress" },
     { key = "minimapButton", name = "Minimap button", tip = "A button at the minimap that opens the window.",
       onChange = function() if ns.RefreshMinimapButton then ns.RefreshMinimapButton() end end },
     ns.LookOption({ addon = "Hexpress", onChange = function() if ns.WindowReset then ns.WindowReset() end end }),
+    { key = "mapPins", name = "Drivers on the world map",
+      tip = "On: a small mark on the world map at every place where a driver stands, with the fares in its tooltip. Off: no marks." },
     { header = "As a rider" },
     { key = "autoAccept", name = "Accept the invite of the driver you asked",
       tip = "On: Hexpress accepts the invite of the one driver whose ride you asked for, nobody else's. Off: the game's own invite window comes up and you accept it yourself.",
@@ -37,6 +41,18 @@ local PAGES = {
     { header = "As a driver (Warlocks)" },
     { key = "autoTrade", name = "Open the trade after the summon",
       tip = "On: when a rider you summoned stands beside you, Hexpress tells them they arrived and opens the trade. The gold and the confirm stay with the two of you." },
+    { key = "lineGreet", name = "Whisper your rider when the summon starts",
+      tip = "On: when you start the summon, your rider gets one whisper with the place and the fare. Your own words: /hx greet <text>", },
+    { key = "lineThanks", name = "Whisper your thanks after the fare",
+      tip = "On: when the fare came by trade, your rider gets one whisper of thanks. Your own words: /hx thanks <text>", },
+    { key = "lineLang", kind = "choice", name = "Language of the standard whispers",
+      choices = LANGS,
+      get = function() return ns.db.lineLang == "enUS" and 2 or (ns.db.lineLang == "deDE" and 3 or 1) end,
+      set = function(v)
+        v = tonumber(v) or 1
+        ns.db.lineLang = v == 2 and "enUS" or (v == 3 and "deDE" or "auto")
+      end,
+      tip = "The standard texts in English or German. The game does not say which language your rider plays; riders with Hexpress or Wuber read every step in their own language in their window anyway." },
     { key = "fareGold", kind = "slider", name = "Your fare", min = 1, max = 50, step = 1,
       format = function(v) return v .. L["g"] end,
       tip = "What a ride with you costs. Riders pay by trade after the summon. The network takes no fare under 1g. Other fares: /hx price 2.5",

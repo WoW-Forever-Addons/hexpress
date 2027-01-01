@@ -32,6 +32,11 @@ ns.defaults = {
   favPlaces = {},      -- places marked as favourites: [place] = true (first in the list)
   closed = {},         -- folded heads of the list: ["place:Ratchet"] = true, recent = true
   recent = {},         -- the last rides taken, newest first: { id, driver, key, dest, price, at }
+  mapPins = true,      -- open drivers as marks on the world map (Map.lua)
+  lineGreet = true,    -- a driver's whisper to their rider when the summon starts (Lines.lua)
+  lineThanks = true,   -- and the thanks after the fare
+  lineLang = "auto",   -- the default texts' language: auto (the client's), enUS, deDE
+  lineText = {},       -- the driver's own words: [kind] = text
 }
 ns.SCHEMA = 2
 ns.WORDMARK = "|cffffd100Hex|rpress"
@@ -202,7 +207,7 @@ ns.OnInit(function()
     ns.SafeCall("recent", ns.NoteRide, ns.Ride()) -- (a ride that ended paid is written down once)
     if ns.RefreshSoon then ns.SafeCall("refresh", ns.RefreshSoon) end
   end
-  for _, name in ipairs({ "DRIVERS", "RIDE", "REQUESTS", "SETTINGS", "NETWORK" }) do
+  for _, name in ipairs({ "DRIVERS", "RIDE", "REQUESTS", "SETTINGS", "NETWORK", "CLICKERS" }) do
     ns.SafeCall("listen", W.Listen, name, news)
   end
 end)
@@ -221,6 +226,9 @@ ns.COMMANDS = {
   { "/hx drive", "Warlocks: offer rides, or stop" },
   { "/hx price <gold>", "Warlocks: your fare, e.g. /hx price 2" },
   { "/hx note <text>", "Warlocks: a short note beside your name" },
+  { "/hx greet <text>", "Warlocks: your whisper when the summon starts ({name}, {dest}, {price}; default: the standard text)" },
+  { "/hx thanks <text>", "Warlocks: your whisper after the fare" },
+  { "/hx click", "say that you can click for Warlocks, or stop" },
   { "/hx cancel", "cancel your ride" },
   { "/hx options", "open the options" },
   { "/hx diag", "report to copy (diag chat: in the chat)" },
@@ -295,6 +303,12 @@ function ns.Slash(msg)
     ns.SetPriceText(arg)
   elseif low:match("^note") or low:match("^notiz") then
     ns.SetNoteText(arg)
+  elseif low:match("^greet") or low:match("^gruss") then
+    ns.SetLineText("greet", arg)
+  elseif low:match("^thanks") or low:match("^dank") then
+    ns.SetLineText("thanks", arg)
+  elseif low == "click" or low == "klick" then
+    ns.SetCanClick(not ns.CanClick())
   elseif low == "cancel" or low == "abbrechen" then
     ns.CancelRide()
   elseif low == "diag" then

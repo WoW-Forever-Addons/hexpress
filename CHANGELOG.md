@@ -1,5 +1,19 @@
 # Hexpress
 
+## 1.1.0
+
+- Tabs: Rides, My rides (your last rides, what they cost, ask the same place again), Clickers, and Drive for Warlocks.
+- Clickers: any player says "I can click" and Warlocks who are short can invite them. A Warlock who offers rides
+  asks for clickers and sees who offered and who is free. The suggested split goes with the ask: 50% for the
+  Warlock, 25% for each clicker; 75% with one clicker of their own, all of it with both. A text only: Hexpress
+  moves no gold. It is Wuber's clicker network, so Wuber players are seen too.
+- Open drivers as small marks on the world map, with the fares in the tooltip (option, on by default).
+- A button in the upper left corner of the world map switches the marks on and off.
+- Warlocks: a whisper to your rider when the summon starts (place and fare) and a thanks after the fare. Both have
+  a switch, a standard text in English or German and your own words (/hx greet, /hx thanks).
+- Warlocks: change the fare in the window, see today's fares, and take a rider out of the group with one click
+  (the game wants a click for that).
+
 ## 1.0.1
 
 - The text beside the trade window also comes up when the ride was not asked through Hexpress, as long as the

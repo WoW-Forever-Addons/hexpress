@@ -1,4 +1,5 @@
 -- Module: Net.Clickers
+-- Modified for Hexpress (2026-12-31, tools/hexpress/patch_engine.py lists every change). Original: Wuber 4.2.0, (c) 2026 Anita Lift, GPL-3.0-only.
 -- Purpose: a driver whose crew is short asks for clickers, and any player can say "I can click" (kind H, as 2.5 to 2.9 speak it: old and
 --   new versions find each other). Never a driver: nothing here writes W.drivers, the rider's list, the map, a count or a ride record.
 -- API: W.Clickers (Built, CanDrive, CanAsk, Ask, Asking, Missing, MinutesLeft, List, Offer, Offered, Offers, DropOffer, CanAvail,
@@ -80,7 +81,7 @@ local offerHeard = {}    -- Warlock: senderKey -> GetTime() of the last counted 
 function Clickers.Built() return BUILD_ON end
 
 local function driver()
-	local DR = W.Drive
+	local DR = W.HX and W.HX.Crew -- (Hexpress: its own crew, Crew.lua; Wuber: W.Drive)
 	if type(DR) ~= "table" then return nil end
 	return DR
 end
@@ -471,7 +472,7 @@ function Clickers.List()
 	local out, t = {}, now()
 	for key, r in pairs(asks.rows) do
 		local d = W.drivers and W.drivers[key]
-		if not (type(d) == "table" and d.state == "open" and not d.told) and not ignored(key) then
+		if not ignored(key) then -- (Hexpress: an open driver who asks is shown too; Wuber leaves them out)
 			local sp = r.split and { rule = r.split.rule, caster = r.split.caster } or nil
 			out[#out + 1] = { key = key, name = r.name, place = placeLabel(r.place), mapID = r.mapID, need = r.need,
 				age = math.max(0, t - r.at), offered = Clickers.Offered(key), split = sp }

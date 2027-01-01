@@ -34,11 +34,56 @@ local function Said(r, stage)
   if ns.Stage(r, stage) and ns.Refresh then ns.Refresh() end
 end
 
+-- the group unit of a request's rider, or nil
+local function UnitOf(r)
+  if type(r) ~= "table" then return nil end
+  local a, b = Short(r.name), Short(r.buyer)
+  local n = tonumber(ns.Call(GetNumGroupMembers)) or 0
+  local raid = ns.Call(IsInRaid) == true
+  for i = 1, raid and n or n - 1 do
+    local unit = (raid and "raid" or "party") .. i
+    local name = Short(ns.Call(UnitName, unit))
+    if name and (name == a or name == b) then return unit end
+  end
+  return nil
+end
+function ns.InMyGroup(r) return UnitOf(r) ~= nil end
+
+-- takes the rider out of the group. The client wants a real click for it, so it is a button of the window
+-- (Wuber: "UninviteUnit is hardware-required"), never a step that runs by itself.
+function ns.Kick(r)
+  local unit = UnitOf(r)
+  local name = unit and ns.Str(ns.Call(UnitName, unit))
+  if not name then return false end
+  local fn = type(C_PartyInfo) == "table" and C_PartyInfo.UninviteUnit or UninviteUnit
+  if type(fn) ~= "function" then return false end
+  return pcall(fn, name) and true or false
+end
+
+-- what came in by trade today (ns.db.earned = { day, sum, rides })
+local function Today() return date and date("%Y-%m-%d") or "?" end
+function ns.NoteEarned(copper)
+  local e = ns.db.earned
+  if type(e) ~= "table" or e.day ~= Today() then
+    e = { day = Today(), sum = 0, rides = 0 }
+    ns.db.earned = e
+  end
+  e.sum, e.rides = e.sum + (tonumber(copper) or 0), e.rides + 1
+end
+function ns.EarnedToday()
+  local e = ns.db and ns.db.earned
+  if type(e) ~= "table" or e.day ~= Today() then return 0, 0 end
+  return tonumber(e.sum) or 0, tonumber(e.rides) or 0
+end
+
 ns.On("UNIT_SPELLCAST_SENT", function(_, unit, target, _, spellID)
   if not (ns.Usable(unit) and unit == "player" and ns.Usable(spellID) and spellID == RITUAL) then return end
   if not ns.Driving() then return end
   local r = RequestOf(target) or RequestOf(ns.Call(UnitName, "target"))
-  if r and (r.stage == nil or r.stage == "invited") then Said(r, "summoning") end
+  if r and (r.stage == nil or r.stage == "invited") then
+    Said(r, "summoning")
+    ns.SafeCall("greet", ns.Line, "greet", r)
+  end
 end)
 
 ---------------------------------------------------------------------------
@@ -77,5 +122,9 @@ ns.On("UI_INFO_MESSAGE", function(_, _, message)
   local r = RequestOf(t.name)
   if not r then return end
   local fare = tonumber(r.price) or 0
-  if t.money > 0 and t.money >= fare then Said(r, "paid") end
+  if t.money > 0 and t.money >= fare then
+    ns.SafeCall("thanks", ns.Line, "thanks", r) -- (before "paid": the ride is still this driver's accepted one)
+    ns.NoteEarned(t.money)
+    Said(r, "paid")
+  end
 end)

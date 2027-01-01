@@ -63,7 +63,7 @@ function ns.RideShown()
 end
 
 -- the last rides taken (ns.db.recent, newest first): a ride that ended paid is written down once
-local RECENT_MAX = 8
+local RECENT_MAX = 30
 function ns.NoteRide(r)
   if type(r) ~= "table" or r.state ~= "done" or type(ns.db) ~= "table" then return false end
   local list = ns.db.recent
@@ -72,7 +72,21 @@ function ns.NoteRide(r)
   table.insert(list, 1, { id = id, driver = ns.Str(r.driver) or "?", key = ns.Str(r.driverKey), dest = ns.Str(r.dest) or "?",
     price = tonumber(r.price) or 0, at = time and time() or 0 })
   while #list > RECENT_MAX do table.remove(list) end
+  local sum, n = ns.Spent()
+  ns.db.spent, ns.db.taken = sum + (tonumber(r.price) or 0), n + 1
   return true
+end
+
+-- what all rides cost so far and how many they were (counted from 1.1.0 on; before that from the list)
+function ns.Spent()
+  local db = ns.db
+  if type(db) ~= "table" then return 0, 0 end
+  if db.taken == nil then
+    local sum = 0
+    for _, e in ipairs(db.recent or {}) do sum = sum + (tonumber(e.price) or 0) end
+    db.spent, db.taken = sum, #(db.recent or {})
+  end
+  return tonumber(db.spent) or 0, tonumber(db.taken) or 0
 end
 
 function ns.Recent() return type(ns.db) == "table" and ns.db.recent or {} end

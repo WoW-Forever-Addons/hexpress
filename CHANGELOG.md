@@ -1,5 +1,10 @@
 # Hexpress
 
+## 1.1.2
+
+- **Fix:** the drivers on the world map no longer run out while only the map is open. An open map now looks
+  for drivers itself, far more sparingly than the window. With the marks switched off it asks nothing.
+
 ## 1.1.1
 
 - **Note about a newer version:** at the start of the game one line in the chat tells you when another player has a newer version of Hexpress. A switch in the options turns it off.

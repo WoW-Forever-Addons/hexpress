@@ -109,6 +109,28 @@ function ns.DrawMap()
 end
 
 ---------------------------------------------------------------------------
+-- The open map looks for drivers too (Daniel 01.01.2027: the marks ran out while only the map was open, and came back
+-- only after a click on the window). The engine has a small look for an open map (Net.Discovery "The map look": it
+-- listens on the channel and asks a driver now and then, far less than an open window); all it needs is to know for
+-- how long the map has been open with the marks on. Marks off: nil, and nothing is asked.
+---------------------------------------------------------------------------
+local openSince
+
+function ns.MapOpenFor()
+  local wm = Canvas()
+  if type(wm) ~= "table" or ns.Asleep() or not (ns.db and ns.db.mapPins) or ns.Call(wm.IsShown, wm) ~= true then
+    openSince = nil
+    return nil
+  end
+  local t = tonumber(ns.Call(GetTime)) or 0
+  openSince = openSince or t
+  return t - openSince
+end
+
+W.Map = W.Map or {}
+W.Map.OpenFor = ns.MapOpenFor
+
+---------------------------------------------------------------------------
 -- The switch on the map itself (Daniel 01.01.2027: "ausschalter für hexpress auch auf der weltkarte bitte oben links
 -- in die ecke"): a small button in the map's upper left corner, a click turns the marks on or off (the same setting
 -- as the option). Off, the icon is grey.
